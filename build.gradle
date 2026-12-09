@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     id 'maven-publish'
     id "me.modmuss50.mod-publish-plugin" version "2.0.0-beta.2"
 }
@@ -53,6 +53,18 @@ repositories {
         }
     }
 
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+
     flatDir {
         dir 'libs'
     }
@@ -89,21 +101,21 @@ dependencies {
     }
 
     // Energized Power dependency
-    compileOnlyApi "curse.maven:energized-power-782147:9326068"
+    compileOnlyApi "curse.maven:energized-power-782147:10145389"
 
-    localRuntime "curse.maven:energized-power-782147:9326068"
+    localRuntime "curse.maven:energized-power-782147:10145389"
 
     // Farmer's Delight Refabricated integration
-    compileOnly "curse.maven:farmers-delight-refabricated-993166:8921003"
+    compileOnly "maven.modrinth:7vxePowz:FFcgfh80"
 
-    localRuntime "curse.maven:farmers-delight-refabricated-993166:8921003"
+    localRuntime "maven.modrinth:7vxePowz:FFcgfh80"
 
     // For more info...
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
     //modLocalRuntime "dev.emi:emi-fabric:1.1.8+1.21"
     //modLocalRuntime "me.shedaniel:RoughlyEnoughItems-fabric:16.0.729"
-    localRuntime "mezz.jei:jei-26.3-fabric:31.1.0.13"
+    localRuntime "mezz.jei:jei-26.4-fabric:32.2.0.2"
 }
 
 processResources {
@@ -160,7 +172,7 @@ publishing {
 }
 
 publishMods {
-    displayName = "Energized Power - FD - " + "26.3.x" + " - v" + project.mod_version.split("\\+")[0] + " [Fabric]"
+    displayName = "Energized Power - FD - " + "26.4.x" + " - v" + project.mod_version.split("\\+")[0] + " [Fabric]"
     changelog = new File("CHANGELOG.md").exists()?new File("CHANGELOG.md").getText("UTF-8"):""
     type = STABLE
     file = jar.archiveFile
@@ -172,7 +184,7 @@ publishMods {
         modrinth {
             accessToken = getProperty('MODRINTH_TOKEN') as String
             projectId = "tfNnSImQ"
-            minecraftVersionList("26.3")
+            minecraftVersionList("26.4")
             requires("fabric-api", "energized-power", "farmers-delight-refabricated")
         }
     }
@@ -181,7 +193,7 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "1373281"
-            minecraftVersionList("26.3")
+            minecraftVersionList("26.4")
             requires("fabric-api", "energized-power", "farmers-delight-refabricated")
             client = true
             server = true

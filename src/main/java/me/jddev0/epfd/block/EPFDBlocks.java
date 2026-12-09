@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -50,14 +50,14 @@ public final class EPFDBlocks {
 
     public static final Block ELECTRIC_STOVE = registerBlock("electric_stove",
             ElectricStoveBlock::new, BlockBehaviour.Properties.of().requiresCorrectToolForDrops().
-                    strength(5.0f, 6.0f).sound(SoundType.METAL).
+                    strength(5.0f, 6.0f).sound(BlockSoundSets.METAL).
                     lightLevel(AbstractStoveBlock.LIGHT_EMISSION));
     public static final Item ELECTRIC_STOVE_ITEM = createBlockItem("electric_stove",
             ElectricStoveBlock.Item::new, ELECTRIC_STOVE);
 
     public static final Block INDUCTION_STOVE = registerBlock("induction_stove",
             InductionStoveBlock::new, BlockBehaviour.Properties.of().requiresCorrectToolForDrops().
-                    strength(5.0f, 6.0f).sound(SoundType.METAL).
+                    strength(5.0f, 6.0f).sound(BlockSoundSets.METAL).
                     lightLevel(AbstractStoveBlock.LIGHT_EMISSION));
     public static final Item INDUCTION_STOVE_ITEM = createBlockItem("induction_stove",
             InductionStoveBlock.Item::new, INDUCTION_STOVE);

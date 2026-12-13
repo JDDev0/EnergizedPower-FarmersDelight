@@ -11,6 +11,7 @@ version = mod_version
 group = mod_group_id
 
 repositories {
+    maven { url "https://maven.jddev0.com/releases" }
     maven { url "https://maven.shedaniel.me" }
     maven { url "https://modmaven.dev" }
     maven { url "https://repo.sleeping.town/" }
@@ -144,9 +145,8 @@ dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
 
     // Energized Power dependency
-    compileOnly "curse.maven:energized-power-782147:9326078"
-
-    localRuntime "curse.maven:energized-power-782147:9326078"
+    compileOnly "me.jddev0.energizedpower:energizedpower-1.21.1-neoforge:3.0.13"
+    localRuntime "me.jddev0.energizedpower:energizedpower-1.21.1-neoforge:3.0.13"
 
     // Farmer's Delight integration
     compileOnly "curse.maven:farmers-delight-398521:8083481"

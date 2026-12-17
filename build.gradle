@@ -49,6 +49,13 @@ repositories {
         }
     }
 
+    maven {
+        url "https://maven.cassian.cc"
+        content {
+            includeGroupAndSubgroups("cc.cassian")
+        }
+    }
+
     exclusiveContent {
         forRepository {
             maven {
@@ -108,9 +115,10 @@ dependencies {
     // For more info...
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-    //modLocalRuntime "dev.emi:emi-fabric:1.1.8+1.21"
-    //modLocalRuntime "me.shedaniel:RoughlyEnoughItems-fabric:16.0.729"
-    localRuntime "mezz.jei:jei-26.4-fabric:32.2.0.2"
+    //localRuntime "dev.emi:emi-fabric:1.1.8+1.21"
+    //localRuntime "me.shedaniel:RoughlyEnoughItems-fabric:16.0.729"
+    //localRuntime "mezz.jei:jei-26.4-fabric:32.2.0.2"
+    runtimeOnly "cc.cassian.rrv:reliable-recipe-viewer-fabric:9.0.4+26.4"
 }
 
 processResources {
@@ -179,7 +187,7 @@ publishMods {
         modrinth {
             accessToken = getProperty('MODRINTH_TOKEN') as String
             projectId = "tfNnSImQ"
-            minecraftVersionList("26.4")
+            minecraftVersionList("26.4, 26.4.1")
             requires("fabric-api", "energized-power", "farmers-delight-refabricated")
         }
     }
@@ -188,7 +196,7 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "1373281"
-            minecraftVersionList("26.4")
+            minecraftVersionList("26.4, 26.4.1")
             requires("fabric-api", "energized-power", "farmers-delight-refabricated")
             client = true
             server = true

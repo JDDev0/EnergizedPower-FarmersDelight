@@ -108,9 +108,9 @@ dependencies {
     localRuntime "me.jddev0.energizedpower:energizedpower-26.4.x-fabric:3.0.13"
 
     // Farmer's Delight Refabricated integration
-    compileOnly "maven.modrinth:7vxePowz:FFcgfh80"
+    compileOnly "curse.maven:farmers-delight-refabricated-993166:10367324"
 
-    localRuntime "maven.modrinth:7vxePowz:FFcgfh80"
+    localRuntime "curse.maven:farmers-delight-refabricated-993166:10367324"
 
     // For more info...
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
